@@ -14,6 +14,9 @@ FIGURES = [
     ("gyroid", "plot", "gyroid"),
     ("trefoil", "plot", "trefoil knot"),
     ("caffeine", "draw", "caffeine"),
+    ("lensing", "plot", "light bending round a black hole"),
+    ("galaxy", "plot", "spiral galaxy"),
+    ("torus-weave", "torus_weave", ""),
 ]
 
 def main():
@@ -31,9 +34,14 @@ def main():
             if args.only and args.only != slug:
                 continue
             module = "designs_plot" if workflow == "plot" else "designs_science"
-            request.write_text(json.dumps({"ask": {"text": prompt}}), encoding="utf-8")
+            source = f"kosika/std/{module}.kos"
+            arguments = {"ask": {"text": prompt}}
+            if workflow == "torus_weave":
+                source = str(target.parent / "torus-weave.kos")
+                arguments = {}
+            request.write_text(json.dumps(arguments), encoding="utf-8")
             run = subprocess.run(
-                [sys.executable, "-m", "kosika.cli", "run", f"kosika/std/{module}.kos",
+                [sys.executable, "-m", "kosika.cli", "run", source,
                  "--workflow", workflow, "--input", str(request), "--trace", str(request.with_suffix(".jsonl"))],
                 cwd=checkout, env=env, encoding="utf-8", capture_output=True, timeout=180,
             )

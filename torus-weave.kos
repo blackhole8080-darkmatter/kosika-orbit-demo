@@ -1,0 +1,6 @@
+import "std/designs_plot.kos"
+
+// A closed curve winding twice around the torus and five times through its cross-section.
+workflow torus_weave() -> PlFigure {
+  figure = pl_path("(2+0.65*cos(5*t))*cos(2*t)", "(2+0.65*cos(5*t))*sin(2*t)", "0.65*sin(5*t)", 0, 6.283185307179586)
+}
