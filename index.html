@@ -3,43 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kosika Orbit Lab</title>
+<title>Kosika Science Lab</title>
 <style>
-:root { color-scheme:dark; font: 16px system-ui; background:#0b1220; color:#e7eefb }
+:root { color-scheme: dark; font: 16px system-ui; background:#0b1220; color:#e7eefb }
 body { margin:0 }
-main { max-width:1100px; margin:auto; padding:clamp(20px,5vw,64px) }
-h1 { font-size:clamp(2.4rem,7vw,5rem); margin:0; letter-spacing:-.06em }
+main { max-width:1100px; margin:auto; padding:clamp(18px,4vw,48px) }
+h1 { margin:0; font-size:clamp(2.4rem,7vw,5rem); letter-spacing:-.06em }
 p { color:#b5c5dc; line-height:1.55 }
-.lab { display:grid; grid-template-columns: minmax(0,2fr) minmax(240px,1fr); gap:20px; margin-top:28px }
-canvas, aside { background:#101c30; border:1px solid #293d59; border-radius:18px; box-sizing:border-box }
-canvas { width:100%; aspect-ratio: 1.4; display:block }
-aside { padding:24px; align-self:start }
-label, output { display:block }
-input { width:100%; accent-color:#76dfcc; margin:14px 0 }
-output { color:#8ee9da; font-size:1.8rem; font-weight:650 }
-small { color:#b5c5dc }
-button { margin-top:20px; padding:10px 16px; border:1px solid #50708d; border-radius:8px; background:#20334c; color:inherit; font:inherit; cursor:pointer }
-a { color:#8ee9da }
-@media(max-width:680px) { .lab { grid-template-columns:1fr } }
+nav { display:flex; flex-wrap:wrap; gap:.6rem; margin:1.5rem 0 }
+nav a { display:inline-block; padding:.65rem .95rem; border:1px solid #406279; border-radius:.6rem; text-decoration:none }
+a { color:#91e7d9 }
+a:hover, a:focus-visible { background:#20334c }
+nav a[aria-current] { background:#91e7d9; color:#0b1220 }
+iframe { display:block; width:100%; min-height: min(820px,110vh); border:1px solid #304962; border-radius:1rem; box-sizing:border-box; background:#111827 }
 </style>
-<script src="orbit.js" defer></script>
+<script src="gallery.js" defer></script>
 </head>
 <body>
 <main>
-<h1>Kosika Orbit Lab</h1>
-<p>Change the distance from the Sun to see how long one circular orbit takes.</p>
-<div class="lab">
-<canvas aria-label="Animated diagram of a circular orbit around the Sun" role="img"></canvas>
-<aside>
-<label for="radius">Orbital radius <strong id="distance"></strong></label>
-<input id="radius" type="range" min="0.25" max="4" value="1" step="0.05">
-<small>Time for one orbit</small>
-<output for="radius" id="period"></output>
-<button type="button" id="toggle">Pause</button>
-<p><small>1 AU is about the average Earth–Sun distance. The animation uses 4 seconds per simulated year.</small></p>
-</aside>
-</div>
-<p><small>Circular orbits around a Sun-mass star. Kepler’s third law gives the period in years as the radius in AU raised to the power 3/2. <a href="https://github.com/blackhole8080-darkmatter/kosika">Kosika source</a></small></p>
+<h1>Kosika Science Lab</h1>
+<p>Explore Kosika’s interactive 3D figures. Drag to rotate and scroll over a figure to zoom.</p>
+<nav aria-label="Models">
+<a href="models/orbits.html" target="model" aria-current="true">Planetary orbits</a>
+<a href="models/black-hole.html" target="model">Black hole</a>
+<a href="models/gyroid.html" target="model">Gyroid</a>
+<a href="models/trefoil.html" target="model">Trefoil knot</a>
+<a href="art/index.html" target="model">Design gallery</a>
+<a href="models/caffeine.html" target="model">Caffeine</a>
+</nav>
+<iframe name="model" title="Planetary orbits" src="models/orbits.html" sandbox="allow-scripts"></iframe>
+<p><a id="open-model" href="models/orbits.html">Open model on its own</a> · <a href="circular.html">Circular orbit calculator</a> · <a href="https://github.com/blackhole8080-darkmatter/kosika/blob/studio/docs/KOSIKA_MATH_DRAWINGS.md">Kosika drawing guide</a></p>
 </main>
 </body>
 </html>
